@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #070b12;
+  background-image:
+    radial-gradient(680px 380px at 12% -8%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(720px 420px at 92% -12%, rgba(167, 139, 250, 0.1), transparent 62%);
+  background-repeat: no-repeat;
+  color: #e7eef7;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2c3d;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3d52;
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-xl border border-line bg-surface/90;
+  }
+
+  .panel-hover {
+    @apply transition-colors hover:border-[#29405a] hover:bg-raised;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grid-noise {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #101a26 25%, #16222f 37%, #101a26 63%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
